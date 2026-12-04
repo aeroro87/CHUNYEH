@@ -1007,6 +1007,14 @@ function updatePickupOptions() {
   
   const now = new Date();
   const day = now.getDay();
+
+if (day === 1) {
+    const opt = document.createElement('option');
+    opt.textContent = '今日公休';
+    select.appendChild(opt);
+    document.getElementById('submit-btn').disabled = true;
+    return;
+  }
   
   const start = new Date();
   const end = new Date();
@@ -1052,6 +1060,7 @@ async function submitOrder() {
   if (cart.length === 0) return;
   const pickupTime = document.getElementById('pickup-time').value;
   if (pickupTime === '今日已結束營業') return alert('很抱歉，今日已結束營業');
+  if (pickupTime === '今日公休') return alert('今天公休');
 
   const submitBtn = document.getElementById('submit-btn');
   submitBtn.disabled = true;
